@@ -1,5 +1,81 @@
 // board_data.js - Definisi World Monopoly 3D (Petak Negara Dunia & 10 Karakter Budaya)
 
+// 4 Tingkat Kesulitan Sesuai Aturan Resmi (Santai, Normal, Inflasi, Krismon)
+const DIFFICULTY_PRESETS = {
+  santai: {
+    id: "santai",
+    name: "Santai",
+    passGoSalary: 1500000,
+    rentMultiplier: 0.75,
+    taxMultiplier: 0.5,
+    crisisStartLaps: 3,
+    crisisRentHike: 0.15,
+    sellBuildingRate: 0.75,
+    mortgageRate: 0.60,
+    unmortgageRate: 0.60,
+    pinjol: { maxLoans: 2, limit: 3000000, interestRate: 0.30, termTurns: 3 },
+    debtRepayTurns: 4,
+    takeoverMultiplier: 2.5,
+    jailBail: 300000,
+    courtConfiscatePct: 0.25,
+    startingCash: 5000000
+  },
+  normal: {
+    id: "normal",
+    name: "Normal",
+    passGoSalary: 1000000,
+    rentMultiplier: 1.0,
+    taxMultiplier: 1.0,
+    crisisStartLaps: 2,
+    crisisRentHike: 0.25,
+    sellBuildingRate: 0.50,
+    mortgageRate: 0.50,
+    unmortgageRate: 0.60,
+    pinjol: { maxLoans: 1, limit: 2000000, interestRate: 0.50, termTurns: 2 },
+    debtRepayTurns: 3,
+    takeoverMultiplier: 2.0,
+    jailBail: 500000,
+    courtConfiscatePct: 0.40,
+    startingCash: 3500000
+  },
+  inflasi: {
+    id: "inflasi",
+    name: "Inflasi",
+    passGoSalary: 800000,
+    rentMultiplier: 1.25,
+    taxMultiplier: 1.5,
+    crisisStartLaps: 2,
+    crisisRentHike: 0.35,
+    sellBuildingRate: 0.50,
+    mortgageRate: 0.50,
+    unmortgageRate: 0.70,
+    pinjol: { maxLoans: 1, limit: 1500000, interestRate: 0.75, termTurns: 2 },
+    debtRepayTurns: 3,
+    takeoverMultiplier: 2.0,
+    jailBail: 750000,
+    courtConfiscatePct: 0.50,
+    startingCash: 3000000
+  },
+  krismon: {
+    id: "krismon",
+    name: "Krismon (Krisis Moneter)",
+    passGoSalary: 600000,
+    rentMultiplier: 1.5,
+    taxMultiplier: 2.0,
+    crisisStartLaps: 1,
+    crisisRentHike: 0.50,
+    sellBuildingRate: 0.40,
+    mortgageRate: 0.40,
+    unmortgageRate: 0.80,
+    pinjol: null, // Tidak ada pinjol
+    debtRepayTurns: 2,
+    takeoverMultiplier: 1.5,
+    jailBail: 1000000,
+    courtConfiscatePct: 0.60,
+    startingCash: 2500000
+  }
+};
+
 const AVATARS = [
   { id: "id_batik", name: "Arya Batik (Indonesia)", culture: "Indonesia", costume: "Busana Batik Tradisional", icon: "🇮🇩", color: "#ef4444", badge: "IDN" },
   { id: "jp_kimono", name: "Sakura Kimono (Jepang)", culture: "Jepang", costume: "Kimono / Yukata Sutra", icon: "🇯🇵", color: "#ec4899", badge: "JPN" },
@@ -340,5 +416,5 @@ const BOARD_TILES = [
 ];
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { AVATARS, BUILDING_NAMES, BOARD_TILES };
+  module.exports = { AVATARS, BUILDING_NAMES, BOARD_TILES, DIFFICULTY_PRESETS };
 }

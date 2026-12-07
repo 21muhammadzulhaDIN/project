@@ -14,8 +14,8 @@
   <!-- Top App Header -->
   <header class="game-header">
     <div class="logo-brand">
-      <span class="logo-badge">ALAM 3D</span>
-      <h1 class="logo-title">Wargaopoly</h1>
+      <span class="logo-badge">WORLD 3D</span>
+      <h1 class="logo-title">World Monopoly</h1>
     </div>
 
     <div class="header-status-group">
@@ -34,11 +34,11 @@
     <div class="lobby-container">
       <!-- Player Profile & Connect Card -->
       <div class="card">
-        <h2 class="card-title">🌱 Masuk Warga Alam 3D</h2>
+        <h2 class="card-title">🌍 Petualang Keliling Dunia 3D</h2>
         
         <div class="form-group">
           <label class="form-label" for="player-name-input">Nama Panggilan Petualang</label>
-          <input type="text" id="player-name-input" class="form-input" placeholder="Contoh: Pak RT / Mas Kuncoro" maxlength="16" value="Petualang Alam">
+          <input type="text" id="player-name-input" class="form-input" placeholder="Contoh: Kenji / Mateo / Arya" maxlength="16" value="Petualang Dunia">
         </div>
 
         <div class="form-group">
@@ -65,31 +65,43 @@
       <!-- Lobby Room Details & Host Controls -->
       <div class="card" id="lobby-room-details" style="opacity: 0.6; pointer-events: none;">
         <h2 class="card-title">
-          <span>👥 Warga di Kamar Nusantara</span>
+          <span>👥 Petualang di Room Keliling Dunia</span>
           <span style="font-size: 0.85rem; color: #10b981; margin-left: auto;" id="player-count-indicator">(0/10 Pemain)</span>
         </h2>
 
         <div class="player-slot-list" id="lobby-player-list">
           <div style="text-align: center; color: var(--text-muted); padding: 30px;">
-            Buat atau gabung ke dalam room terlebih dahulu untuk mengumpulkan warga.
+            Buat atau gabung ke dalam room terlebih dahulu untuk mengumpulkan petualang.
           </div>
         </div>
 
         <!-- Host Settings Accordion -->
         <div id="host-settings-panel" style="display: none; border-top: 1.5px solid #e2e8f0; padding-top: 14px; margin-top: 10px;">
-          <h4 style="font-size: 0.9rem; margin-bottom: 10px; color: #b45309;">⚙️ Pengaturan Room (Khusus Host)</h4>
+          <h4 style="font-size: 0.9rem; margin-bottom: 10px; color: #b45309;">⚙️ Pengaturan Room & Tingkat Kesulitan</h4>
+          
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">Tingkat Kesulitan Permainan</label>
+            <select id="setting-difficulty" class="form-select">
+              <option value="santai">🟢 Santai (Gaji 1.5jt, Sewa x0.75, Krisis 3x START, Pinjol 2x 3jt)</option>
+              <option value="normal" selected>🟡 Normal (Gaji 1jt, Sewa x1, Krisis 2x START, Pinjol 1x 2jt)</option>
+              <option value="inflasi">🟠 Inflasi (Gaji 800rb, Sewa x1.25, Krisis 2x START, Pinjol 1x 1.5jt)</option>
+              <option value="krismon">🔴 Krismon (Gaji 600rb, Sewa x1.5, Krisis 1x START, Tanpa Pinjol)</option>
+            </select>
+          </div>
+
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
             <div>
-              <label class="form-label">Modal Awal (Rp)</label>
+              <label class="form-label">Modal Awal</label>
               <select id="setting-starting-cash" class="form-select">
-                <option value="2500000">Rp 2.500.000 (Santai)</option>
+                <option value="2500000">Rp 2.500.000</option>
                 <option value="3500000" selected>Rp 3.500.000 (Standar)</option>
-                <option value="5000000">Rp 5.000.000 (Makmur)</option>
+                <option value="5000000">Rp 5.000.000</option>
               </select>
             </div>
             <div>
-              <label class="form-label">Gaji START (Rp)</label>
+              <label class="form-label">Gaji START</label>
               <select id="setting-salary" class="form-select">
+                <option value="600000">Rp 600.000</option>
                 <option value="800000">Rp 800.000</option>
                 <option value="1000000" selected>Rp 1.000.000 (Standar)</option>
                 <option value="1500000">Rp 1.500.000</option>
@@ -162,9 +174,33 @@
     <div class="bottom-hud">
       <div class="hud-turn-info">
         <div class="turn-pill wait-turn" id="turn-status-pill">
-          <span id="turn-icon">⏳</span> <span id="turn-text">Menunggu giliran warga...</span>
+          <span id="turn-icon">⏳</span> <span id="turn-text">Menunggu giliran petualang...</span>
         </div>
         <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;" id="turn-timer-display"></div>
+      </div>
+
+      <!-- Power Bar Meter for Dice Rolling (Hold to charge, release in green zone) -->
+      <div class="dice-power-container" id="dice-power-container" style="display: none;">
+        <div class="power-meter-label">Tahan Kocok (Lepas di zona hijau <strong style="color: #10b981;">PERFECT 2×</strong>):</div>
+        <div class="power-meter-bar">
+          <div class="power-segment zone-cupu">Cupu</div>
+          <div class="power-segment zone-biasa">Biasa</div>
+          <div class="power-segment zone-perfect">⭐ PERFECT 2× ⭐</div>
+          <div class="power-segment zone-biasa">Biasa</div>
+          <div class="power-segment zone-cupu">Cupu</div>
+          <div class="power-needle" id="power-needle"></div>
+        </div>
+      </div>
+
+      <!-- Gali Lubang Emergency Actions (When Cash is Minus) -->
+      <div class="gali-lubang-container" id="gali-lubang-container" style="display: none;">
+        <div class="gali-title">🚨 KAS ANDA MINUS! Masuk Gali Lubang Sebelum Selesai Giliran:</div>
+        <div class="gali-buttons-group">
+          <button class="btn btn-warning" id="btn-gali-pinjol">📱 Pinjol Darurat</button>
+          <button class="btn btn-secondary" id="btn-gali-sell-bldg">🏚️ Jual Bangunan</button>
+          <button class="btn btn-secondary" id="btn-gali-mortgage">🏦 Gadai Negara</button>
+          <button class="btn btn-danger" id="btn-gali-bankrupt">🏳️ Nyatakan Bangkrut</button>
+        </div>
       </div>
 
       <div class="hud-action-buttons">
@@ -176,23 +212,23 @@
           🏦 Gadai/Tebus
         </button>
         <button class="btn btn-secondary" id="btn-pre-trade" style="display: none; padding: 10px 14px; font-size: 0.85rem;">
-          🔄 Tukar Tanah
+          🔄 Tukar Negara
         </button>
 
-        <!-- Main Roll Dice Button -->
-        <button class="btn btn-primary" id="btn-roll-dice" disabled>
-          🎲 Lempar Dadu 3D
+        <!-- Main Roll Dice Button (Tahan Spasi atau Tahan Tombol) -->
+        <button class="btn btn-primary" id="btn-roll-dice" disabled title="Tahan tombol atau Spasi untuk mengukur kekuatan kocok dadu">
+          🎲 Tahan / Kocok Dadu 3D
         </button>
 
         <!-- Post-Roll Context Actions -->
         <button class="btn btn-success" id="btn-buy-property" style="display: none;">
-          🏛️ Beli Tanah Kavling
+          🏛️ Beli Negara
         </button>
         <button class="btn btn-danger" id="btn-takeover-property" style="display: none;">
-          ⚔️ Ambil Alih Kota (2× Nilai)
+          ⚔️ Ambil Alih Negara (2× Nilai)
         </button>
         <button class="btn btn-primary" id="btn-upgrade-property" style="display: none;">
-          🏗️ Bangun Gedung (Gajian)
+          🏗️ Bangun Properti (Gajian)
         </button>
         <button class="btn btn-secondary" id="btn-end-turn" style="display: none;">
           Selesai Giliran ⏭️
@@ -395,6 +431,7 @@
   </div>
 
   <!-- Scripts -->
+  <script src="js/three.min.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/board_data.js"></script>
